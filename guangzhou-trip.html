@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guangzhou, Five Days South of the Mist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Serif+SC:wght@500;700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#141f1b;
+    --ink-2:#1c2b25;
+    --jade:#2f4f45;
+    --jade-light:#5c7d70;
+    --rice:#f1e9d8;
+    --rice-dim:#e6dcc6;
+    --brass:#c69a56;
+    --brass-dim:#a37f45;
+    --lacquer:#9c3128;
+    --mist:#93a6a0;
+
+    --display:'Fraunces', serif;
+    --hanzi:'Noto Serif SC', serif;
+    --body:'Work Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+
+    --edge: clamp(24px, 5vw, 72px);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--rice);
+    color:var(--ink);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+
+  .hanzi{ font-family:var(--hanzi); }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px var(--edge);
+    background:transparent;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.nav.solid{
+    background:rgba(20,31,27,0.94);
+    padding:14px var(--edge);
+    box-shadow:0 1px 0 rgba(198,154,86,0.25);
+    backdrop-filter: blur(6px);
+  }
+  .brand{
+    display:flex; align-items:baseline; gap:10px;
+    font-family:var(--display); font-weight:500; font-size:1.2rem;
+    color:var(--rice); letter-spacing:0.04em;
+  }
+  .brand .cn{ font-family:var(--hanzi); font-size:1rem; color:var(--brass); }
+  nav.links{ display:flex; gap:clamp(16px,3vw,36px); }
+  nav.links a{
+    color:var(--rice); text-decoration:none; font-size:0.86rem;
+    letter-spacing:0.08em; text-transform:uppercase;
+    border-bottom:1px solid transparent; padding-bottom:4px;
+    transition:border-color .3s ease, opacity .3s ease;
+    opacity:0.82;
+  }
+  nav.links a:hover{ border-color:var(--brass); opacity:1; }
+  .nav-cta{
+    display:inline-block; font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--ink); background:var(--brass); padding:9px 18px; border-radius:2px;
+    text-decoration:none; font-weight:500; white-space:nowrap;
+  }
+  .menu-toggle{ display:none; }
+
+  /* ---------- lattice motifs ---------- */
+  /* octagonal "leak-window" frame, used to clip illustrations */
+  .lattice-frame{
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 30%, 0% 70%);
+    background:var(--jade);
+    position:relative;
+  }
+  .lattice-frame::after{
+    content:"";
+    position:absolute; inset:0;
+    box-shadow: inset 0 0 0 1.5px rgba(198,154,86,0.55);
+    pointer-events:none;
+  }
+
+  .lattice-band{
+    height:64px;
+    background-image: radial-gradient(circle at 10px 10px, transparent 7px, var(--brass-dim) 7.6px, transparent 8.4px);
+    background-size: 28px 28px;
+    background-position: 0 0;
+    opacity:0.5;
+  }
+  .lattice-band.on-ink{ opacity:0.35; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    background:
+      radial-gradient(ellipse at 78% 18%, rgba(198,154,86,0.16), transparent 55%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 65%, #223832 100%);
+    overflow:hidden;
+    padding: 120px var(--edge) 80px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle at 14px 14px, transparent 10px, rgba(198,154,86,0.10) 10.6px, transparent 11.6px);
+    background-size: 40px 40px;
+    mix-blend-mode:normal;
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(24px,5vw,64px);
+    align-items:center; width:100%; max-width:1280px; margin:0 auto;
+  }
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--brass); margin-bottom:22px;
+  }
+  .eyebrow .rule{ width:34px; height:1px; background:var(--brass); display:inline-block; }
+  .hero h1{
+    font-family:var(--display); font-weight:500; color:var(--rice);
+    font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:1.03; margin:0 0 22px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic; font-weight:400; color:var(--brass);
+  }
+  .hero p.lede{
+    color:var(--mist); font-size:clamp(1rem,1.6vw,1.18rem); max-width:46ch; margin:0 0 36px;
+  }
+  .hero-ctas{ display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+  .btn-primary{
+    display:inline-block; background:var(--brass); color:var(--ink);
+    padding:14px 28px; text-decoration:none; font-weight:500;
+    letter-spacing:0.04em; border-radius:2px; font-size:0.95rem;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .btn-primary:hover{ background:#d6ac6c; transform:translateY(-2px); }
+  .btn-ghost{
+    display:inline-block; color:var(--rice); text-decoration:none;
+    font-size:0.95rem; border-bottom:1px solid var(--jade-light); padding-bottom:3px;
+  }
+  .btn-ghost:hover{ border-color:var(--brass); color:var(--brass); }
+
+  .hero-art{
+    aspect-ratio:1/1.05;
+    max-width:480px; margin:0 auto;
+    position:relative;
+  }
+  .hero-art .lattice-frame{ width:100%; height:100%; }
+  .hero-art svg{ width:100%; height:100%; }
+
+  /* ---------- section shells ---------- */
+  section{ padding: clamp(64px,9vw,120px) var(--edge); }
+  .section-ink{ background:var(--ink); color:var(--rice); }
+  .section-rice{ background:var(--rice); }
+  .container{ max-width:1180px; margin:0 auto; }
+
+  .kicker{
+    display:flex; align-items:center; gap:12px; margin-bottom:18px;
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--jade-light);
+  }
+  .section-ink .kicker{ color:var(--brass); }
+  .kicker .rule{ width:34px; height:1px; background:currentColor; opacity:0.6; }
+  .kicker .cn{ font-family:var(--hanzi); font-size:0.95rem; letter-spacing:0; text-transform:none; }
+
+  /* ---------- intro ---------- */
+  .intro-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(32px,6vw,80px); align-items:start; }
+  .intro-grid h2{
+    font-family:var(--display); font-weight:500; font-size:clamp(1.8rem,3.4vw,2.6rem);
+    line-height:1.18; margin:0 0 22px; color:var(--ink);
+  }
+  .intro-grid p{ color:#3d443f; max-width:56ch; margin:0 0 16px; font-size:1.02rem; }
+  .pull{
+    border-left:2px solid var(--brass); padding-left:24px;
+    font-family:var(--display); font-style:italic; font-weight:400;
+    font-size:clamp(1.15rem,2vw,1.4rem); color:var(--jade); line-height:1.45;
+  }
+  .pull .cn{ display:block; font-family:var(--hanzi); font-style:normal; font-size:0.9rem; color:var(--brass-dim); margin-top:14px; letter-spacing:0.05em; }
+
+  /* ---------- itinerary ---------- */
+  .day-row{
+    display:grid; grid-template-columns:120px 130px 1fr; gap:clamp(16px,3vw,40px);
+    align-items:center; padding: 34px 0; border-bottom:1px solid rgba(198,154,86,0.18);
+  }
+  .day-row:first-of-type{ border-top:1px solid rgba(198,154,86,0.18); }
+  .day-num{
+    font-family:var(--mono); font-size:0.9rem; color:var(--brass); letter-spacing:0.08em;
+  }
+  .day-num strong{ display:block; font-size:1.9rem; color:var(--rice); font-weight:400; }
+  .day-thumb{ width:110px; height:110px; }
+  .day-thumb svg{ width:100%; height:100%; }
+  .day-copy h3{
+    font-family:var(--display); font-weight:500; font-size:1.35rem; margin:0 0 8px; color:var(--rice);
+  }
+  .day-copy h3 .cn{ font-size:1rem; color:var(--brass); margin-left:10px; font-weight:500; }
+  .day-copy p{ margin:0; color:var(--mist); max-width:62ch; font-size:0.98rem; }
+
+  @media (max-width:720px){
+    .day-row{ grid-template-columns:70px 1fr; }
+    .day-thumb{ grid-column:1/2; grid-row:2/3; width:80px; height:80px; }
+    .day-copy{ grid-column:2/3; grid-row:2/3; }
+    .day-num{ grid-column:1/3; grid-row:1/2; display:flex; align-items:baseline; gap:10px; }
+    .day-num strong{ display:inline; }
+  }
+
+  /* ---------- food menu ---------- */
+  .menu-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,60px); }
+  .menu-card{
+    background:rgba(255,255,255,0.5);
+    border:1px solid rgba(47,79,69,0.18);
+  }
+  .menu-list{ list-style:none; margin:0; padding:0; }
+  .menu-list li{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:16px 0; border-bottom:1px dashed rgba(47,79,69,0.3);
+  }
+  .menu-list li:last-child{ border-bottom:none; }
+  .menu-list .name{ font-family:var(--display); font-size:1.08rem; color:var(--ink); }
+  .menu-list .name .cn{ font-family:var(--hanzi); font-size:0.82rem; color:var(--jade); margin-left:8px; }
+  .menu-list .desc{ display:block; font-size:0.88rem; color:#5a6360; font-weight:400; margin-top:3px; font-family:var(--body); }
+  .menu-list .mark{ font-family:var(--mono); font-size:0.85rem; color:var(--brass-dim); white-space:nowrap; }
+
+  .menu-note{
+    display:flex; flex-direction:column; justify-content:center; gap:18px;
+  }
+  .menu-note h2{
+    font-family:var(--display); font-weight:500; font-size:clamp(1.7rem,3vw,2.3rem); margin:0; color:var(--ink);
+  }
+  .menu-note p{ color:#3d443f; max-width:48ch; margin:0; }
+
+  /* ---------- practical / cta ---------- */
+  .cta-card{
+    position:relative;
+    background:var(--ink-2);
+    border:1px solid rgba(198,154,86,0.35);
+    padding:clamp(32px,6vw,64px);
+    display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(28px,5vw,60px);
+  }
+  .cta-card::before, .cta-card::after{
+    content:""; position:absolute; width:26px; height:26px;
+    border:1.5px solid var(--brass); opacity:0.8;
+  }
+  .cta-card::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .cta-card::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+  .cta-card h2{
+    font-family:var(--display); font-weight:500; font-size:clamp(1.7rem,3vw,2.4rem); color:var(--rice);
+    margin:0 0 16px; line-height:1.15;
+  }
+  .cta-card p{ color:var(--mist); max-width:44ch; margin:0 0 26px; }
+  .facts{ list-style:none; margin:0 0 30px; padding:0; font-family:var(--mono); font-size:0.92rem; color:var(--rice); }
+  .facts li{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(198,154,86,0.2); }
+  .facts li span:first-child{ color:var(--mist); }
+  .facts li span:last-child{ color:var(--brass); }
+
+  .form-block{ display:flex; flex-direction:column; gap:14px; justify-content:center; }
+  .form-block label{ font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--mist); font-family:var(--mono); }
+  .form-block input{
+    width:100%; padding:12px 14px; background:rgba(241,233,216,0.06);
+    border:1px solid rgba(198,154,86,0.35); color:var(--rice); font-family:var(--body);
+    font-size:0.98rem; border-radius:2px;
+  }
+  .form-block input::placeholder{ color:rgba(147,166,160,0.7); }
+  .form-block input:focus{ outline:2px solid var(--brass); outline-offset:2px; }
+  .form-block button{
+    margin-top:6px; cursor:pointer; border:none;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--ink); color:var(--mist); padding:40px var(--edge);
+    display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center;
+    border-top:1px solid rgba(198,154,86,0.18); font-size:0.85rem;
+  }
+  footer .brand{ font-size:1rem; }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; max-width:280px; }
+    .intro-grid{ grid-template-columns:1fr; }
+    .menu-wrap{ grid-template-columns:1fr; }
+    .cta-card{ grid-template-columns:1fr; }
+    nav.links{ display:none; }
+  }
+
+  :focus-visible{ outline:2px solid var(--brass); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <div class="brand">GUANGZHOU <span class="cn">羊城</span></div>
+  <nav class="links">
+    <a href="#itinerary">Itinerary</a>
+    <a href="#food">Food</a>
+    <a href="#join">Dates &amp; Price</a>
+  </nav>
+  <a class="nav-cta" href="#join">Reserve a spot</a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><span class="rule"></span> 5 DAYS · SMALL GROUP · DEPARTING KUALA LUMPUR</div>
+      <h1>Five days south<br>of the mist, in<br><em>Guangzhou</em>.</h1>
+      <p class="lede">Where the Pearl River meets two thousand years of trade. Carved lattice windows, riverside tea houses, and the flower markets that gave the city its other name.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#join">Reserve a spot</a>
+        <a class="btn-ghost" href="#itinerary">See the itinerary</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="lattice-frame">
+        <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="420" fill="#2f4f45"/>
+          <rect width="400" height="420" fill="url(#skyfade)"/>
+          <defs>
+            <linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3c6154"/>
+              <stop offset="1" stop-color="#233b33"/>
+            </linearGradient>
+          </defs>
+          <!-- river -->
+          <path d="M0,320 C120,300 180,340 260,315 C320,296 360,310 400,300 L400,420 L0,420 Z" fill="#1c2e28"/>
+          <path d="M0,332 C130,312 190,352 270,326 C330,308 365,320 400,312 L400,420 L0,420 Z" fill="#18261f" opacity="0.7"/>
+          <!-- canton tower silhouette -->
+          <g fill="#c69a56" opacity="0.92">
+            <path d="M188,60 L200,40 L212,60 L206,120 L214,180 L206,240 L214,300 L186,300 L194,240 L186,180 L194,120 Z"/>
+            <ellipse cx="200" cy="150" rx="22" ry="34" fill="none" stroke="#c69a56" stroke-width="2"/>
+            <ellipse cx="200" cy="210" rx="16" ry="26" fill="none" stroke="#c69a56" stroke-width="2"/>
+          </g>
+          <!-- distant buildings -->
+          <g fill="#152420">
+            <rect x="60" y="220" width="18" height="90"/>
+            <rect x="82" y="180" width="14" height="130"/>
+            <rect x="100" y="240" width="20" height="70"/>
+            <rect x="290" y="200" width="16" height="110"/>
+            <rect x="310" y="235" width="22" height="75"/>
+            <rect x="336" y="210" width="14" height="100"/>
+          </g>
+          <!-- birds -->
+          <g stroke="#e6dcc6" stroke-width="2" fill="none" opacity="0.8">
+            <path d="M120,90 q8,-10 16,0 q8,-10 16,0"/>
+            <path d="M270,110 q7,-9 14,0 q7,-9 14,0"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="section-rice">
+  <div class="container intro-grid">
+    <div class="reveal">
+      <div class="kicker"><span class="rule"></span> ABOUT THE TRIP <span class="cn">花城</span></div>
+      <h2>Guangzhou has been called the City of Flowers since the Song dynasty florists set up along the Pearl River docks.</h2>
+      <p>It is also the City of Rams, after the five immortals who are said to have arrived on goats carrying stalks of rice, blessing the land with a harvest that never failed. Locals still point to the statue in Yuexiu Park and tell the story like it happened last spring.</p>
+      <p>This is a slow, walkable five days built around the parts of the city that reward a second look: the carved lattice screens of a 19th-century clan academy, a night cruise past a skyline that took thirty years to build, and more dim sum than any itinerary really needs.</p>
+    </div>
+    <div class="reveal">
+      <p class="pull">"Yum cha isn't really about the tea. It's the excuse to sit still with people you like for two hours."
+        <span class="cn">飲茶 — a Guangzhou saying</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="lattice-band"></div>
+
+<!-- ============ ITINERARY ============ -->
+<section class="section-ink" id="itinerary">
+  <div class="container">
+    <div class="kicker"><span class="rule"></span> THE ITINERARY <span class="cn">行程</span></div>
+
+    <div class="day-row reveal">
+      <div class="day-num">DAY<strong>01</strong></div>
+      <div class="day-thumb">
+        <div class="lattice-frame">
+          <svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#2f4f45"/>
+            <path d="M10,90 Q60,70 110,90 L110,120 L10,120 Z" fill="#233b33"/>
+            <rect x="30" y="55" width="18" height="35" fill="#e6dcc6" opacity="0.85"/>
+            <rect x="52" y="50" width="18" height="40" fill="#e6dcc6" opacity="0.7"/>
+            <rect x="74" y="58" width="18" height="32" fill="#e6dcc6" opacity="0.85"/>
+            <path d="M60,20 C40,30 40,45 60,55 C80,45 80,30 60,20 Z" fill="none" stroke="#c69a56" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="day-copy">
+        <h3>Arrival &amp; Shamian Island <span class="cn">沙面</span></h3>
+        <p>Land in Guangzhou, settle in, then an easy evening walk under the banyan trees of Shamian Island — a sandbar of 19th-century colonial facades wedged between two rivers.</p>
+      </div>
+    </div>
+
+    <div class="day-row reveal">
+      <div class="day-num">DAY<strong>02</strong></div>
+      <div class="day-thumb">
+        <div class="lattice-frame">
+          <svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#2f4f45"/>
+            <path d="M15,75 L60,50 L105,75 L105,90 L15,90 Z" fill="#e6dcc6" opacity="0.85"/>
+            <path d="M15,75 L60,50 L105,75" fill="none" stroke="#c69a56" stroke-width="2"/>
+            <rect x="25" y="90" width="70" height="20" fill="#233b33"/>
+            <circle cx="60" cy="60" r="4" fill="#c69a56"/>
+          </svg>
+        </div>
+      </div>
+      <div class="day-copy">
+        <h3>Chen Clan Academy <span class="cn">陳家祠</span></h3>
+        <p>A morning at the most intricately carved building in the city — stone, wood, and clay lattice work stacked three crafts deep. Afternoon on Beijing Road, evening in the night market stalls.</p>
+      </div>
+    </div>
+
+    <div class="day-row reveal">
+      <div class="day-num">DAY<strong>03</strong></div>
+      <div class="day-thumb">
+        <div class="lattice-frame">
+          <svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#2f4f45"/>
+            <path d="M0,95 C40,85 80,100 120,90 L120,120 L0,120 Z" fill="#233b33"/>
+            <path d="M56,25 L64,25 L62,60 L66,90 L62,110 L58,110 L54,90 L58,60 Z" fill="#c69a56"/>
+            <ellipse cx="60" cy="48" rx="9" ry="13" fill="none" stroke="#c69a56" stroke-width="1.6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="day-copy">
+        <h3>Canton Tower &amp; Pearl River <span class="cn">小蛮腰</span></h3>
+        <p>Up the tower locals call "the little waist" for views over Zhujiang New Town, then down to the water for a night cruise through the lit-up skyline.</p>
+      </div>
+    </div>
+
+    <div class="day-row reveal">
+      <div class="day-num">DAY<strong>04</strong></div>
+      <div class="day-thumb">
+        <div class="lattice-frame">
+          <svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#2f4f45"/>
+            <circle cx="45" cy="60" r="10" fill="#e6dcc6"/>
+            <circle cx="65" cy="50" r="8" fill="#c69a56"/>
+            <circle cx="78" cy="68" r="9" fill="#e6dcc6" opacity="0.8"/>
+            <path d="M45,70 L45,95 M65,58 L65,95 M78,77 L78,95" stroke="#233b33" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="day-copy">
+        <h3>Yuexiu Park &amp; Flower Market <span class="cn">五羊</span></h3>
+        <p>Morning with the five stone rams that gave the city its old name, afternoon among the flower stalls, and a proper tea ceremony to learn what to do with all that oolong.</p>
+      </div>
+    </div>
+
+    <div class="day-row reveal">
+      <div class="day-num">DAY<strong>05</strong></div>
+      <div class="day-thumb">
+        <div class="lattice-frame">
+          <svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#2f4f45"/>
+            <path d="M0,90 L30,60 L50,80 L75,45 L120,90 Z" fill="#e6dcc6" opacity="0.85"/>
+            <path d="M0,95 L35,70 L55,85 L80,55 L120,95 Z" fill="#233b33" opacity="0.8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="day-copy">
+        <h3>Baiyun Mountain &amp; Departure <span class="cn">白雲山</span></h3>
+        <p>An early hike up White Cloud Mountain for the city view worth the climb, one last dim sum brunch, then transfer to the airport.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="lattice-band"></div>
+
+<!-- ============ FOOD ============ -->
+<section class="section-rice" id="food">
+  <div class="container menu-wrap">
+    <div class="menu-note reveal">
+      <div class="kicker"><span class="rule"></span> WHAT YOU'LL EAT <span class="cn">飲茶</span></div>
+      <h2>Cantonese cuisine was born in these kitchens.</h2>
+      <p>Every full day on this trip includes a proper yum cha sitting — small plates ordered off a cart, in no particular order, for as long as the tea holds out. Here's what tends to show up first.</p>
+    </div>
+    <div class="reveal">
+      <ul class="menu-list menu-card">
+        <li>
+          <div><span class="name">Har gow <span class="cn">蝦餃</span></span><span class="desc">Steamed prawn dumpling, translucent wrapper</span></div>
+          <span class="mark">classic</span>
+        </li>
+        <li>
+          <div><span class="name">Char siu bao <span class="cn">叉燒包</span></span><span class="desc">Barbecue pork, steamed bun</span></div>
+          <span class="mark">classic</span>
+        </li>
+        <li>
+          <div><span class="name">Congee <span class="cn">粥</span></span><span class="desc">Rice porridge, century egg or fish</span></div>
+          <span class="mark">breakfast</span>
+        </li>
+        <li>
+          <div><span class="name">Egg tart <span class="cn">蛋撻</span></span><span class="desc">Flaky pastry, warm custard centre</span></div>
+          <span class="mark">to finish</span>
+        </li>
+        <li>
+          <div><span class="name">Rice noodle rolls <span class="cn">腸粉</span></span><span class="desc">Silky steamed rolls, soy and sesame</span></div>
+          <span class="mark">classic</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / PRACTICAL ============ -->
+<section class="section-ink" id="join">
+  <div class="container">
+    <div class="kicker"><span class="rule"></span> DATES &amp; PRICE <span class="cn">預訂</span></div>
+    <div class="cta-card reveal">
+      <div>
+        <h2>Twelve seats. One departure this autumn.</h2>
+        <p>Small enough that the guide learns your name by day two. Flights, hotel, all transport and the meals listed above are included.</p>
+        <ul class="facts">
+          <li><span>Dates</span><span>12–16 Oct 2026</span></li>
+          <li><span>Departing from</span><span>Kuala Lumpur (KUL)</span></li>
+          <li><span>Group size</span><span>12 travellers</span></li>
+          <li><span>Price per person</span><span>RM 3,280</span></li>
+          <li><span>Deposit to hold a seat</span><span>RM 500</span></li>
+        </ul>
+      </div>
+      <form class="form-block" onsubmit="return handleSubmit(event)">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <button class="btn-primary" type="submit">Reserve a spot</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">GUANGZHOU <span class="cn" style="color:var(--brass)">羊城</span></div>
+  <div>A five-day small-group trip · questions to hello@example-travel.com</div>
+</footer>
+
+<script>
+  // nav solid on scroll
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 40);
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // demo form handler (no backend attached)
+  function handleSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value || 'there';
+    alert('Thanks, ' + name + ' — this is a demo form. Connect it to your email or booking backend to start collecting real reservations.');
+    return false;
+  }
+</script>
+
+</body>
+</html>
